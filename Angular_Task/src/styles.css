@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens ───────────────────────────────────────── */
+:root {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius-sm: 0.55rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --transition: 180ms ease;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  line-height: 1.6;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ── Layout ──────────────────────────────────────────────── */
+.container { width: min(1200px, 100%); margin: 0 auto; padding: 0 24px; }
+.container-fluid { width: 100%; padding: 0 24px; margin: 0 auto; }
+.main-content { min-height: calc(100vh - 70px); background: transparent; padding: 28px 0 40px; }
+
+/* ── Typography ─────────────────────────────────────────── */
+a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--accent-hover); }
+p, label, small, span { color: var(--muted); }
+
+/* ── Cards and surfaces ────────────────────────────────── */
+.card, .card-soft { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition); }
+.card:hover, .card-soft:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.25rem; border-radius: 0.85rem; border: 1px solid transparent; font-weight: 600; transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition); cursor: pointer; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: #f8fafc; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: #edf2ff; }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-link { background: transparent; border: none; color: var(--accent); padding: 0; }
+
+/* ── Form controls ──────────────────────────────────────── */
+.form-control, input, select, textarea { width: 100%; min-height: 44px; padding: 0.85rem 1rem; border-radius: 0.85rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem; transition: border-color var(--transition), box-shadow var(--transition); }
+.form-control:focus, input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+label { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+.form-group { display: flex; flex-direction: column; gap: 0.65rem; }
+
+/* ── Tables ────────────────────────────────────────────── */
+.table-responsive { width: 100%; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; }
+.table th, .table td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+.table thead th { background: #f8fafc; color: #4b5563; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.table tbody tr:hover { background: #f8fafc; }
+
+/* ── Alerts and badges ─────────────────────────────────── */
+.alert { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border-radius: 0.9rem; font-size: 0.95rem; }
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.badge { display: inline-flex; align-items: center; justify-content: center; padding: 0.35rem 0.75rem; border-radius: 999px; background: #f8fafc; color: var(--text); font-size: 0.75rem; border: 1px solid var(--border); }
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fade-in { animation: fadeIn 0.42s ease-out both; }
+.animate-rise { animation: fadeInUp 0.42s ease-out both; }
+.animate-scale { animation: fadeInScale 0.42s ease-out both; }
+.modal { animation: fadeInScale 0.28s ease-out both; }
+.modal-overlay { animation: fadeIn 0.2s ease-out both; }
+
+/* ── Utility helpers ───────────────────────────────────── */
+.text-muted { color: var(--muted); }
+.shadow-soft { box-shadow: var(--shadow-sm); }
+
+/* ── Responsive utilities ──────────────────────────────── */
+.row { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+.col-half { width: 50%; padding: 0 12px; }
+@media (max-width: 768px) {
+  .container, .container-fluid { padding: 0 16px; }
+  .row { flex-direction: column; margin: 0; }
+  .col-half { width: 100%; padding: 0; }
+}
+
